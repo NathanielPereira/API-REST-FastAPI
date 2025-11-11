@@ -1,0 +1,293 @@
+{
+  "_type": "export",
+  "__export_format": 4,
+  "__export_date": "2025-01-11T00:00:00.000Z",
+  "__export_source": "insomnia.desktop.app:v2023.5.8",
+  "resources": [
+    {
+      "_id": "req_atletas_list",
+      "parentId": "fld_atletas",
+      "modified": 1705017600000,
+      "created": 1705017600000,
+      "url": "{{ _.base_url }}/atletas/",
+      "name": "Listar Atletas (com paginação)",
+      "description": "Lista todos os atletas com paginação e filtros opcionais",
+      "method": "GET",
+      "body": {},
+      "parameters": [
+        {
+          "id": "param_limit",
+          "name": "limit",
+          "value": "10",
+          "description": "Limite de itens por página (1-100)"
+        },
+        {
+          "id": "param_offset",
+          "name": "offset",
+          "value": "0",
+          "description": "Offset para paginação"
+        },
+        {
+          "id": "param_nome",
+          "name": "nome",
+          "value": "",
+          "description": "Filtrar por nome (opcional)"
+        },
+        {
+          "id": "param_cpf",
+          "name": "cpf",
+          "value": "",
+          "description": "Filtrar por CPF (opcional)"
+        }
+      ],
+      "headers": [],
+      "authentication": {},
+      "metaSortKey": -1705017600000,
+      "isPrivate": false,
+      "settingStoreCookies": true,
+      "settingSendCookies": true,
+      "settingDisableRenderRequestBody": false,
+      "settingEncodeUrl": true,
+      "settingRebuildPath": true,
+      "settingFollowRedirects": "global",
+      "_type": "request"
+    },
+    {
+      "_id": "req_atletas_create",
+      "parentId": "fld_atletas",
+      "modified": 1705017600000,
+      "created": 1705017600000,
+      "url": "{{ _.base_url }}/atletas/",
+      "name": "Criar Atleta",
+      "description": "Cria um novo atleta",
+      "method": "POST",
+      "body": {
+        "mimeType": "application/json",
+        "text": "{\n  \"nome\": \"João Silva\",\n  \"cpf\": \"12345678900\",\n  \"idade\": 25,\n  \"peso\": 75.5,\n  \"altura\": 1.75,\n  \"sexo\": \"M\",\n  \"categoria\": {\n    \"nome\": \"Scale\"\n  },\n  \"centro_treinamento\": {\n    \"nome\": \"CT King\"\n  }\n}"
+      },
+      "parameters": [],
+      "headers": [
+        {
+          "name": "Content-Type",
+          "value": "application/json",
+          "id": "pair_content_type"
+        }
+      ],
+      "authentication": {},
+      "metaSortKey": -1705017600001,
+      "isPrivate": false,
+      "settingStoreCookies": true,
+      "settingSendCookies": true,
+      "settingDisableRenderRequestBody": false,
+      "settingEncodeUrl": true,
+      "settingRebuildPath": true,
+      "settingFollowRedirects": "global",
+      "_type": "request"
+    },
+    {
+      "_id": "req_atletas_get",
+      "parentId": "fld_atletas",
+      "modified": 1705017600000,
+      "created": 1705017600000,
+      "url": "{{ _.base_url }}/atletas/:id",
+      "name": "Buscar Atleta por ID",
+      "description": "Busca um atleta específico pelo ID",
+      "method": "GET",
+      "body": {},
+      "parameters": [
+        {
+          "id": "param_id",
+          "name": "id",
+          "value": "UUID_DO_ATLETA",
+          "description": "UUID do atleta"
+        }
+      ],
+      "headers": [],
+      "authentication": {},
+      "metaSortKey": -1705017600002,
+      "isPrivate": false,
+      "settingStoreCookies": true,
+      "settingSendCookies": true,
+      "settingDisableRenderRequestBody": false,
+      "settingEncodeUrl": true,
+      "settingRebuildPath": true,
+      "settingFollowRedirects": "global",
+      "_type": "request"
+    },
+    {
+      "_id": "req_categorias_list",
+      "parentId": "fld_categorias",
+      "modified": 1705017600000,
+      "created": 1705017600000,
+      "url": "{{ _.base_url }}/categorias/",
+      "name": "Listar Categorias",
+      "description": "Lista todas as categorias",
+      "method": "GET",
+      "body": {},
+      "parameters": [],
+      "headers": [],
+      "authentication": {},
+      "metaSortKey": -1705017600003,
+      "isPrivate": false,
+      "settingStoreCookies": true,
+      "settingSendCookies": true,
+      "settingDisableRenderRequestBody": false,
+      "settingEncodeUrl": true,
+      "settingRebuildPath": true,
+      "settingFollowRedirects": "global",
+      "_type": "request"
+    },
+    {
+      "_id": "req_categorias_create",
+      "parentId": "fld_categorias",
+      "modified": 1705017600000,
+      "created": 1705017600000,
+      "url": "{{ _.base_url }}/categorias/",
+      "name": "Criar Categoria",
+      "description": "Cria uma nova categoria",
+      "method": "POST",
+      "body": {
+        "mimeType": "application/json",
+        "text": "{\n  \"nome\": \"Scale\"\n}"
+      },
+      "parameters": [],
+      "headers": [
+        {
+          "name": "Content-Type",
+          "value": "application/json",
+          "id": "pair_content_type"
+        }
+      ],
+      "authentication": {},
+      "metaSortKey": -1705017600004,
+      "isPrivate": false,
+      "settingStoreCookies": true,
+      "settingSendCookies": true,
+      "settingDisableRenderRequestBody": false,
+      "settingEncodeUrl": true,
+      "settingRebuildPath": true,
+      "settingFollowRedirects": "global",
+      "_type": "request"
+    },
+    {
+      "_id": "req_centros_list",
+      "parentId": "fld_centros",
+      "modified": 1705017600000,
+      "created": 1705017600000,
+      "url": "{{ _.base_url }}/centros_treinamento/",
+      "name": "Listar Centros de Treinamento",
+      "description": "Lista todos os centros de treinamento",
+      "method": "GET",
+      "body": {},
+      "parameters": [],
+      "headers": [],
+      "authentication": {},
+      "metaSortKey": -1705017600005,
+      "isPrivate": false,
+      "settingStoreCookies": true,
+      "settingSendCookies": true,
+      "settingDisableRenderRequestBody": false,
+      "settingEncodeUrl": true,
+      "settingRebuildPath": true,
+      "settingFollowRedirects": "global",
+      "_type": "request"
+    },
+    {
+      "_id": "req_centros_create",
+      "parentId": "fld_centros",
+      "modified": 1705017600000,
+      "created": 1705017600000,
+      "url": "{{ _.base_url }}/centros_treinamento/",
+      "name": "Criar Centro de Treinamento",
+      "description": "Cria um novo centro de treinamento",
+      "method": "POST",
+      "body": {
+        "mimeType": "application/json",
+        "text": "{\n  \"nome\": \"CT King\",\n  \"endereco\": \"Rua X, Q02\",\n  \"proprietario\": \"Marcos\"\n}"
+      },
+      "parameters": [],
+      "headers": [
+        {
+          "name": "Content-Type",
+          "value": "application/json",
+          "id": "pair_content_type"
+        }
+      ],
+      "authentication": {},
+      "metaSortKey": -1705017600006,
+      "isPrivate": false,
+      "settingStoreCookies": true,
+      "settingSendCookies": true,
+      "settingDisableRenderRequestBody": false,
+      "settingEncodeUrl": true,
+      "settingRebuildPath": true,
+      "settingFollowRedirects": "global",
+      "_type": "request"
+    },
+    {
+      "_id": "fld_atletas",
+      "parentId": "wrk_workoutapi",
+      "modified": 1705017600000,
+      "created": 1705017600000,
+      "name": "Atletas",
+      "description": "Endpoints relacionados a atletas",
+      "environment": {},
+      "environmentPropertyOrder": null,
+      "metaSortKey": -1705017600000,
+      "_type": "request_group"
+    },
+    {
+      "_id": "fld_categorias",
+      "parentId": "wrk_workoutapi",
+      "modified": 1705017600000,
+      "created": 1705017600000,
+      "name": "Categorias",
+      "description": "Endpoints relacionados a categorias",
+      "environment": {},
+      "environmentPropertyOrder": null,
+      "metaSortKey": -1705017600001,
+      "metaSortKey": -1705017600001,
+      "_type": "request_group"
+    },
+    {
+      "_id": "fld_centros",
+      "parentId": "wrk_workoutapi",
+      "modified": 1705017600000,
+      "created": 1705017600000,
+      "name": "Centros de Treinamento",
+      "description": "Endpoints relacionados a centros de treinamento",
+      "environment": {},
+      "environmentPropertyOrder": null,
+      "metaSortKey": -1705017600002,
+      "_type": "request_group"
+    },
+    {
+      "_id": "wrk_workoutapi",
+      "parentId": null,
+      "modified": 1705017600000,
+      "created": 1705017600000,
+      "name": "WorkoutAPI",
+      "description": "API de competição de crossfit",
+      "scope": "collection",
+      "_type": "workspace"
+    },
+    {
+      "_id": "env_base",
+      "parentId": "wrk_workoutapi",
+      "modified": 1705017600000,
+      "created": 1705017600000,
+      "name": "Base Environment",
+      "data": {
+        "base_url": "http://127.0.0.1:8000"
+      },
+      "dataPropertyOrder": {
+        "&": ["base_url"]
+      },
+      "color": null,
+      "isPrivate": false,
+      "metaSortKey": 1705017600000,
+      "_type": "environment"
+    }
+  ]
+}
+

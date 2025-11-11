@@ -1,15 +1,21 @@
 from datetime import datetime
 from uuid import uuid4
-from fastapi import APIRouter, Body, HTTPException, status
+from typing import Optional
+from fastapi import APIRouter, Body, HTTPException, status, Query
 from pydantic import UUID4
+from sqlalchemy.exc import IntegrityError
 
-from workout_api.atleta.schemas import AtletaIn, AtletaOut, AtletaUpdate
+from workout_api.atleta.schemas import AtletaIn, AtletaOut, AtletaUpdate, AtletaListOut
 from workout_api.atleta.models import AtletaModel
 from workout_api.categorias.models import CategoriaModel
+from workout_api.categorias.schemas import CategoriaIn
 from workout_api.centro_treinamento.models import CentroTreinamentoModel
+from workout_api.centro_treinamento.schemas import CentroTreinamentoAtleta
 
 from workout_api.contrib.dependencies import DatabaseDependency
 from sqlalchemy.future import select
+from sqlalchemy import func
+from fastapi_pagination import LimitOffsetPage
 
 router = APIRouter()
 
@@ -54,7 +60,14 @@ async def post(
         
         db_session.add(atleta_model)
         await db_session.commit()
+    except IntegrityError as e:
+        await db_session.rollback()
+        raise HTTPException(
+            status_code=303, 
+            detail=f'Já existe um atleta cadastrado com o cpf: {atleta_in.cpf}'
+        )
     except Exception:
+        await db_session.rollback()
         raise HTTPException(
             status_code=status.HTTP_500_INTERNAL_SERVER_ERROR, 
             detail='Ocorreu um erro ao inserir os dados no banco'
@@ -67,12 +80,57 @@ async def post(
     '/', 
     summary='Consultar todos os Atletas',
     status_code=status.HTTP_200_OK,
-    response_model=list[AtletaOut],
+    response_model=LimitOffsetPage[AtletaListOut],
 )
-async def query(db_session: DatabaseDependency) -> list[AtletaOut]:
-    atletas: list[AtletaOut] = (await db_session.execute(select(AtletaModel))).scalars().all()
+async def query(
+    db_session: DatabaseDependency,
+    nome: Optional[str] = Query(None, description='Filtrar por nome do atleta'),
+    cpf: Optional[str] = Query(None, description='Filtrar por CPF do atleta'),
+    limit: Optional[int] = Query(10, ge=1, le=100, description='Limite de itens por página'),
+    offset: Optional[int] = Query(0, ge=0, description='Offset para paginação'),
+) -> LimitOffsetPage[AtletaListOut]:
+    # Query base
+    query_stmt = select(AtletaModel)
+    count_stmt = select(func.count(AtletaModel.pk_id))
     
-    return [AtletaOut.model_validate(atleta) for atleta in atletas]
+    # Aplicar filtros
+    if nome:
+        query_stmt = query_stmt.filter(AtletaModel.nome.ilike(f'%{nome}%'))
+        count_stmt = count_stmt.filter(AtletaModel.nome.ilike(f'%{nome}%'))
+    if cpf:
+        query_stmt = query_stmt.filter(AtletaModel.cpf == cpf)
+        count_stmt = count_stmt.filter(AtletaModel.cpf == cpf)
+    
+    # Aplicar paginação
+    query_stmt = query_stmt.offset(offset).limit(limit)
+    
+    # Executar queries
+    total_result = await db_session.execute(count_stmt)
+    total = total_result.scalar_one()
+    
+    atletas_result = await db_session.execute(query_stmt)
+    atletas = atletas_result.scalars().all()
+    
+    # Converter para AtletaListOut
+    items = []
+    for atleta in atletas:
+        categoria = CategoriaIn(nome=atleta.categoria.nome)
+        centro_treinamento = CentroTreinamentoAtleta(nome=atleta.centro_treinamento.nome)
+        
+        atleta_list_out = AtletaListOut(
+            nome=atleta.nome,
+            centro_treinamento=centro_treinamento,
+            categoria=categoria
+        )
+        items.append(atleta_list_out)
+    
+    # Criar resposta paginada
+    return LimitOffsetPage(
+        items=items,
+        total=total,
+        limit=limit,
+        offset=offset
+    )
 
 
 @router.get(
